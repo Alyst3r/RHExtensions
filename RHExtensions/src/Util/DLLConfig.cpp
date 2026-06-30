@@ -106,6 +106,16 @@ bool DLLConfig::ParseConfigLine(const std::pair<std::string, std::string>& parse
         result = true;
     }
 
+    if (parsedLine.first == "AdjustedPortraitText")
+    {
+        if (parsedLine.second == "true")
+            m_adjustedPortraitText = true;
+        else if (parsedLine.second == "false")
+            m_adjustedPortraitText = false;
+
+        result = true;
+    }
+
     if (parsedLine.first == "LaunchedVersion")
     {
         if (parsedLine.second == "Demo" || parsedLine.second == "Demo2")
@@ -363,6 +373,11 @@ bool DLLConfig::ParseConfigLine(const std::pair<std::string, std::string>& parse
 bool DLLConfig::IsDataLoaded() const
 {
     return m_isDataLoaded;
+}
+
+bool DLLConfig::ShouldUseAdjustedPortraitText() const
+{
+    return m_adjustedPortraitText;
 }
 
 bool DLLConfig::ShouldUseCustomCommandLineParser() const

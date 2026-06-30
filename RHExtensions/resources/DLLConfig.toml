@@ -3,6 +3,7 @@ CustomCmdLineParser = "true"
 OverrideManager = "true"
 CustomPeasantNames = "true"
 Wall512PRNG = "true"
+AdjustedPortraitText = "true"
 LaunchedVersion = "Release"
 
 [Exe overrides]

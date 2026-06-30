@@ -11,6 +11,7 @@ public:
     static DLLConfig* GetInstance();
 
     bool IsDataLoaded() const;
+    bool ShouldUseAdjustedPortraitText() const;
     bool ShouldUseCustomCommandLineParser() const;
     bool ShouldUseCustomPeasantNames() const;
     bool ShouldUseCustomPRNG() const;
@@ -22,6 +23,7 @@ private:
     bool m_overrideMgr = false;
     bool m_customPeasantNames = false;
     bool m_customPRNG = false;
+    bool m_adjustedPortraitText = false;
 
     // RHGlobalOptions
     uint16_t m_forcedDifficultyLevel = 0;

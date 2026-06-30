@@ -1,4 +1,5 @@
 #include <Engine/RHPCStatus.hpp>
+#include <Engine/RHWidgetPortrait.hpp>
 #include <SBLibNG/SBResourceManager.hpp>
 #include <Util/Logger.hpp>
 #include <Util/Util.hpp>
@@ -14,6 +15,9 @@ void EnginePatcher::ApplyPatches()
 
     if (!RHPCStatus::Patch())
         LOG_ERROR("[EnginePatcher] Could not patch RHPCStatus");
+
+    if (!RHWidgetPortrait::Patch())
+        LOG_ERROR("[RHWidgetPortrait] Could not patch RHPCStatus");
 
     if (!IncorrectReactionModifierBugfix())
         LOG_ERROR("[EnginePatcher] Could not apply bugfix for incorrect reaction modifier on hard game difficulty");
