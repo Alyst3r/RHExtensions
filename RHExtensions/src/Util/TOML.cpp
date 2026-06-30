@@ -3,6 +3,17 @@
 
 #include <stdexcept>
 
+std::string TOML::ParseLineSimple(std::string& line)
+{
+    std::string result = StripComment(line);
+    
+    result = StripQuotes(result);
+
+    result.erase(std::remove_if(result.begin(), result.end(), [](unsigned char c) { return !(c >= 0x80 || std::isalpha(c)); }), result.end());
+
+    return result;
+}
+
 std::pair<long_t, std::string> TOML::ParseLineWithIntKey(std::string& line)
 {
     long_t first = ExtractAndTrimIntKey(line);

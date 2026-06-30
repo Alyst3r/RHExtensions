@@ -1,5 +1,6 @@
 #pragma once
 
+#include <Util/Well512.hpp>
 #include <Util/WString.hpp>
 
 #include <SharedDefines.hpp>
@@ -15,17 +16,33 @@ class OverrideManager
 public:
     static OverrideManager* GetInstance();
 
+    static uint32_t Random();
+    static uint32_t RandomLow();
+    static uint32_t __cdecl GetNewRNGSeed(uint32_t);
+    static void __cdecl SetSeed(uint32_t seed);
+
+    void PatchRNG();
+
     void Initialize();
     bool InitializeFilesystem();
 
     bool LoadStringTableIndex();
     void LoadStringResources();
+    void LoadPeasantNamesResources();
 
     bool GetStringForResource(long_t id, ulong_t subid, WString* string);
+
+    bool GetPeasantFirstName(WString* wstring);
+    bool GetPeasantSurname(WString* wstring);
 
 private:
     std::unordered_map<long_t, std::string> m_stringKeys;
     std::unordered_map<std::string, std::map<long_t, std::string>> m_stringMap;
+
+    std::vector<std::string> m_peasantFirstNames;
+    std::vector<std::string> m_peasantSurnames;
+
+    Well512 m_random;
 
     OverrideManager() = default;
     OverrideManager(const OverrideManager&) = delete;

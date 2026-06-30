@@ -1,6 +1,8 @@
 [Dll Config]
 CustomCmdLineParser = "true"
 OverrideManager = "true"
+CustomPeasantNames = "true"
+Wall512PRNG = "true"
 LaunchedVersion = "Release"
 
 [Exe overrides]

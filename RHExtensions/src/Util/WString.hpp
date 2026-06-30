@@ -12,8 +12,13 @@
 class WString
 {
 public:
-    static void Assign(WString* thisString, const char* cstring);
-    static void Assign(WString* thisString, const wchar_t* wcstring);
+    static void Assign(WString* thisString, const char* cstring, bool tidy = false);
+    static void Assign(WString* thisString, const wchar_t* wcstring, bool tidy = false);
+
+    wchar_t* Data();
+    size_t Size() const;
+
+    void Validate() const;
 
 private:
     uint32_t m_unknown0x00;

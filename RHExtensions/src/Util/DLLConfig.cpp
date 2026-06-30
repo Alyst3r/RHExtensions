@@ -86,6 +86,26 @@ bool DLLConfig::ParseConfigLine(const std::pair<std::string, std::string>& parse
         result = true;
     }
 
+    if (parsedLine.first == "CustomPeasantNames")
+    {
+        if (parsedLine.second == "true")
+            m_customPeasantNames = true;
+        else if (parsedLine.second == "false")
+            m_customPeasantNames = false;
+
+        result = true;
+    }
+
+    if (parsedLine.first == "Wall512PRNG")
+    {
+        if (parsedLine.second == "true")
+            m_customPRNG = true;
+        else if (parsedLine.second == "false")
+            m_customPRNG = false;
+
+        result = true;
+    }
+
     if (parsedLine.first == "LaunchedVersion")
     {
         if (parsedLine.second == "Demo" || parsedLine.second == "Demo2")
@@ -348,6 +368,16 @@ bool DLLConfig::IsDataLoaded() const
 bool DLLConfig::ShouldUseCustomCommandLineParser() const
 {
     return m_cmdLineParser;
+}
+
+bool DLLConfig::ShouldUseCustomPeasantNames() const
+{
+    return m_customPeasantNames;
+}
+
+bool DLLConfig::ShouldUseCustomPRNG() const
+{
+    return m_customPRNG;
 }
 
 bool DLLConfig::ShouldUseOverrideManager() const

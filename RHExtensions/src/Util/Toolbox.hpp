@@ -4,10 +4,14 @@
 
 #include <cstdint>
 
+// some forward declarations
+class WString;
+
 class Toolbox
 {
 public:
     static int32_t __cdecl ExtractHunk();
+    static WString* __cdecl GetMenuText(WString* string, uint32_t value);
 
 private:
     Toolbox() = delete;

@@ -12,12 +12,16 @@ public:
 
     bool IsDataLoaded() const;
     bool ShouldUseCustomCommandLineParser() const;
+    bool ShouldUseCustomPeasantNames() const;
+    bool ShouldUseCustomPRNG() const;
     bool ShouldUseOverrideManager() const;
 
 private:
     bool m_isDataLoaded = false;
     bool m_cmdLineParser = false;
     bool m_overrideMgr = false;
+    bool m_customPeasantNames = false;
+    bool m_customPRNG = false;
 
     // RHGlobalOptions
     uint16_t m_forcedDifficultyLevel = 0;

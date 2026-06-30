@@ -12,8 +12,13 @@
 class String
 {
 public:
-    static void Assign(String* thisString, const char* cstring);
-    static void Assign(String* thisString, const wchar_t* wcstring);
+    static void Assign(String* thisString, const char* cstring, bool tidy = false);
+    static void Assign(String* thisString, const wchar_t* wcstring, bool tidy = false);
+
+    char* Data();
+    size_t Size() const;
+
+    void Validate() const;
 
 private:
     uint32_t m_unknown0x00;

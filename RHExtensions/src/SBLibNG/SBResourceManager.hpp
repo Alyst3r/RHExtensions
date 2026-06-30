@@ -20,7 +20,7 @@ private:
     SBResourceManager() = delete;
     SBResourceManager(const SBResourceManager&) = delete;
     SBResourceManager(SBResourceManager&&) = delete;
-    ~SBResourceManager() = default;
+    ~SBResourceManager() = delete;
 
     SBResourceManager& operator=(const SBResourceManager&) = delete;
     SBResourceManager& operator=(SBResourceManager&&) = delete;

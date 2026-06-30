@@ -8,6 +8,7 @@
 class TOML
 {
 public:
+    static std::string ParseLineSimple(std::string& line);
     static std::pair<long_t, std::string> ParseLineWithIntKey(std::string& line);
     static std::pair<std::string, std::string> ParseLineWithStringKey(std::string& line);
 
